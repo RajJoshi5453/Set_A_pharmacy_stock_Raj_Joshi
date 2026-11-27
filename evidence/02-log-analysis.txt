@@ -1,0 +1,24 @@
+Observed with Git Bash on Windows:
+
+$ bash scripts/analyze_logs.sh logs/access.log
+Total requests : 24
+HTTP 2xx       : 18
+HTTP 4xx       : 4
+HTTP 5xx       : 2
+5xx rate       : 8.33%
+Status counts  :
+  200 18
+  404 4
+  503 2
+Top 3 routes (query string stripped):
+  /healthz     8
+  /api/stock   6
+  /readyz      5
+exit=0
+
+$ bash scripts/analyze_logs.sh missing-access.log
+ERROR: log file not found or unreadable: missing-access.log
+exit=1
+
+Routes exclude query strings. Equal-frequency routes are ordered lexicographically
+using the C locale.
