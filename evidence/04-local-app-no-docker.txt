@@ -1,0 +1,15 @@
+$ curl -i /healthz
+HTTP/1.0 200 OK
+{"status": "alive"}$ curl -i /readyz
+HTTP/1.0 200 OK
+{"status": "ready"}$ curl -i /info
+HTTP/1.0 200 OK
+{"app": "pharmacy-stock", "environment": "dev"}$ curl -i /api/stock?sku=MED-101
+HTTP/1.0 200 OK
+{"sku": "MED-101", "available": 32}$ curl -i /unknown
+HTTP/1.0 404 Not Found
+{"error": "path_not_found"}
+# FAIL_MODE=1
+HTTP/1.0 503 Service Unavailable
+{"status": "unavailable"}HTTP/1.0 200 OK
+{"status": "alive"}

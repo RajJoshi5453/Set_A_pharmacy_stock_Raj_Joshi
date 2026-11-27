@@ -1,0 +1,4 @@
+k8s/configmap.yaml OK ConfigMap
+k8s/deployment.yaml OK Deployment
+k8s/namespace.yaml OK Namespace
+k8s/service.yaml OK Service

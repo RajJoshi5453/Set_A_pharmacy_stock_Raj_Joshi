@@ -1,0 +1,17 @@
+.git
+.github
+.terraform
+**/.terraform
+*.tfstate
+*.tfstate.*
+infra
+k8s
+evidence
+generated
+logs
+scripts
+tests
+__pycache__
+*.pyc
+.env
+README.md

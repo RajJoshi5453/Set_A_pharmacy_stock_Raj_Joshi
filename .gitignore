@@ -1,0 +1,18 @@
+# Terraform state & working dir
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+crash.log
+# Local variable files (keep only the example)
+infra/*.tfvars
+!infra/*.tfvars.example
+# Generated config / secrets
+.env
+generated/service.env
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw evidence logs (sanitized .txt evidence IS committed)
+evidence/*.log

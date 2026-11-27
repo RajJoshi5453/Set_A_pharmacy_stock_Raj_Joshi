@@ -1,0 +1,16 @@
+== stage 1: tests (with a deliberately failing test)
+F.......
+======================================================================
+FAIL: test_fail (test_forced_failure.Forced.test_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.IXy407XZp4/tests/test_forced_failure.py", line 3, in test_fail
+    def test_fail(self): self.assertEqual(1, 2)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=1)
+== tests FAILED -> docker build stage SKIPPED (same as 'needs: test' in ci.yml)

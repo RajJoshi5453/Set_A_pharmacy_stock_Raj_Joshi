@@ -1,0 +1,14 @@
+services:
+  pharmacy-stock:
+    build: .
+    image: pharmacy-stock:local
+    container_name: pharmacy-stock
+    env_file:
+      - generated/service.env      # produced by Terraform (infra/)
+    ports:
+      - "127.0.0.1:8080:8080"      # loopback only
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

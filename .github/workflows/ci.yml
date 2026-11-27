@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Syntax check + unit tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax check
+        run: python -m compileall -q app tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  docker-build:
+    name: Docker build (only after tests pass)
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: read
+    env:
+      IMAGE: pharmacy-stock
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute commit-derived tag
+        run: echo "TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - name: Build image (no push)
+        run: docker build -t "$IMAGE:$TAG" .
+      - name: Smoke test container
+        run: |
+          docker run -d --name smoke -p 8080:8080 "$IMAGE:$TAG"
+          for i in $(seq 1 10); do curl -fs http://127.0.0.1:8080/healthz && break || sleep 1; done
+          curl -fs "http://127.0.0.1:8080/api/stock?sku=MED-101"
+          docker rm -f smoke
+
+  terraform-validate:
+    name: Terraform fmt + validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
